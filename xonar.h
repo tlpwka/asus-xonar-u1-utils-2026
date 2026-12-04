@@ -44,7 +44,7 @@
 #endif
 
 //Change it to 0 to disable xonarctl and all user-level control.
-#define ENABLE_CTL 1
+#define ENABLE_CTL 0
 
 #if ENABLE_CTL == 1
 

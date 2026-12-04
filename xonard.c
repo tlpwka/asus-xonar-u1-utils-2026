@@ -139,7 +139,7 @@ void processPacket(int hidfd, char *payload)
 
 void logMsg(char *msg)
 {
-    syslog(LOG_INFO, msg);
+    syslog(LOG_INFO, "%s", msg);
 }
 
 void logErrorMsg(char *msg)
@@ -149,7 +149,7 @@ void logErrorMsg(char *msg)
 
 void logErrorMsgRaw(char *msg)
 {
-    syslog(LOG_ERR, msg);
+    syslog(LOG_ERR, "%s", msg);
 }
 
 int sendGlobalConfPacket(int hidfd, uint8_t conf)
