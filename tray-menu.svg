@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="384" viewBox="0 0 560 384">
+  <rect width="560" height="384" fill="#1f1f1f"/>
+
+  <!-- menu popup -->
+  <rect x="40" y="18" width="300" height="272" rx="6" fill="#f6f5f4" stroke="#c0bfbc"/>
+  <g font-family="Sans, 'DejaVu Sans', sans-serif" font-size="13.5">
+    <text x="58" y="46" fill="#9a9996">Xonar U1: connected (hidraw1)</text>
+    <text x="58" y="68" fill="#9a9996">xonard: running</text>
+    <line x1="52" y1="80" x2="328" y2="80" stroke="#d3d1cf"/>
+    <text x="58" y="102" fill="#9a9996">Start xonard</text>
+    <text x="58" y="126" fill="#241f31">Stop xonard</text>
+    <text x="58" y="150" fill="#241f31">Restart xonard</text>
+    <line x1="52" y1="164" x2="328" y2="164" stroke="#d3d1cf"/>
+
+    <!-- highlighted checkbox row -->
+    <rect x="44" y="172" width="292" height="28" rx="4" fill="#3584e4"/>
+    <rect x="56" y="179" width="14" height="14" rx="2" fill="#ffffff" stroke="#1c71d8"/>
+    <path d="M 58.5 186 l 3.5 4 l 6 -8" fill="none" stroke="#3584e4" stroke-width="2"/>
+    <text x="80" y="191" fill="#ffffff">Start xonard automatically</text>
+
+    <rect x="56" y="211" width="14" height="14" rx="2" fill="none" stroke="#9a9996"/>
+    <text x="80" y="223" fill="#241f31">Show this icon at login</text>
+    <line x1="52" y1="237" x2="328" y2="237" stroke="#d3d1cf"/>
+    <text x="58" y="260" fill="#241f31">Quit tray icon</text>
+  </g>
+
+  <!-- panel strip -->
+  <rect x="0" y="312" width="560" height="72" fill="#2b2b2b"/>
+
+  <!-- Xonar U1 knob icon: same shapes as xonar-active.svg, without the tick -->
+  <g transform="translate(408 336) scale(0.375)">
+    <circle cx="32" cy="32" r="26" fill="none" stroke="#2fb36a" stroke-width="7"/>
+    <circle cx="32" cy="32" r="14" fill="#2fb36a"/>
+    <rect x="29" y="6" width="6" height="18" rx="3" fill="#2fb36a"/>
+  </g>
+
+  <!-- neighbouring panel icons, generic -->
+  <g stroke="#deddda" stroke-width="2.4" fill="none">
+    <rect x="452" y="340" width="22" height="14" rx="3"/>
+    <path d="M 463 354 v 6 M 458 360 h 10"/>
+  </g>
+  <rect x="492" y="340" width="22" height="14" rx="3" fill="#deddda"/>
+  <rect x="513" y="344" width="3" height="6" fill="#deddda"/>
+  <path d="M 540 341 v 12 h 6 l 8 7 v -26 l -8 7 z" fill="#deddda"/>
+</svg>
