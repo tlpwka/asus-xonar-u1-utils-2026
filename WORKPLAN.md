@@ -9,11 +9,11 @@ plain GNOME or KDE install that is three packages to explain, and the XApp bindi
 is Linux Mint specific (the script already falls back to the deprecated
 `Gtk.StatusIcon`, which most modern panels do not draw at all).
 
-Target: one static binary next to `xonard`, no interpreter, no GObject
-introspection typelibs.
+Target: one binary next to `xonard`, no interpreter, no GObject introspection
+typelibs.
 
 - Framework: a Rust tray icon on top of the `org.kde.StatusNotifierWatcher` D-Bus
-  spec (`libapp`-style, or `tray-icon` + `muda`), so no GTK and no XApp.
+  spec (`libapp`-style, or `tray-icon` + `muda`), so neither GTK nor XApp.
 - Same behaviour as today: connected/running status, start/stop/restart, the two
   checkboxes, icons from `xonar-active.svg` / `xonar-inactive.svg`.
 - Keep calling `xonard-helper.sh` through `pkexec`, so the privilege boundary does
@@ -35,15 +35,34 @@ an AppImage cannot carry. Split the two halves before packaging:
   ships a copy of the helper and passes its own path to pkexec; note that pkexec
   resolves polkit policies from the host only, so either add a policy file or call
   `pkexec sh -c` with an absolute path.
-- Build: `appimage-builder` or `linuxdeploy` in CI, one recipe per arch, output
-  attached to the release. Keep glibc as the only runtime library; bundle nothing else.
+- Build: `appimage-builder` or `linuxdeploy`, one recipe per arch, output attached
+  to the release. Keep glibc as the only bundled runtime library.
 - Exit criteria: `./xonar-tray-*.AppImage` shows the icon on a distro it was not
   built on, and its "start automatically" checkbox still installs the service.
 
 ## 3. Deferred
 
-- `xonarctl` is dead while `ENABLE_CTL` is 0 (see INSTALL.md). Either fix the
-  socket permissions (`/run/xonard.sock` was mode 0666 and accepted an arbitrary
-  command byte) or delete it.
-- The old `make install` path (`RUN+=` udev rule, `/etc/pm/sleep.d`) is still in
-  the Makefile. Remove it once nobody needs pm-utils.
+- `xonarctl` is dead while `ENABLE_CTL` is 0 (see INSTALL.md). Either fix the socket
+  permissions (`/run/xonard.sock` was mode 0666 and accepted an arbitrary command
+  byte) or delete it.
+- The old `make install` path (`RUN+=` udev rule, `/etc/pm/sleep.d`) is still in the
+  Makefile. Remove it once nobody needs pm-utils.
+
+## Status of TODO (checked against the sources, not run on hardware)
+
+1. *Create some cleaning function (exit)* - **not done**. `main()` ends in a bare
+   `while(1)` with no exit path: no signal handler (`signal.h` is included and
+   unused), no `UI_DEV_DESTROY`, no `close()`, and `destroyIPC()` is defined but
+   never called. Killing the daemon leaves the uinput device alive until it is
+   reaped.
+2. *Make it compliant with udev-systemd* - **done for the runtime setup, not for the
+   Makefile**. `xonard-helper.sh` installs a rule using `TAG+="systemd"` and
+   `ENV{SYSTEMD_WANTS}+="xonard@%k.service"`, a template unit (`Type=forking`, which
+   matches xonard's own daemonizing), `modules-load.d` for uinput, and a
+   `systemd/system-sleep` hook that restarts the service after suspend. The Makefile
+   still installs the old `RUN+=` rule and the pm-utils script under
+   `/etc/pm/sleep.d/`.
+3. *Accept custom keymap from config file* - **not done**. Keycodes are compile-time
+   only: `CUSTOM_KEYBIND` in `xonar.h` swaps the media keys for
+   `KEY_KATAKANA`/`KEY_HIRAGANA`/`KEY_KATAKANAHIRAGANA`. No source file opens or
+   parses a config, so there is nothing to fall back from.

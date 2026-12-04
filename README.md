@@ -1,5 +1,7 @@
 # Xonar U1 audio controls
 
+![The xonard tray icon and its menu](./tray-menu.svg)
+
 Xonard: a simple daemon to handle the non standard audio controls on Asus Xonar U1 devices
 Copyright 2012-2015 Alessandro Pignotti
 
@@ -13,20 +15,23 @@ Xonard will configure the device to properly deliver interrupts when the knob is
 
 I've also reverse engineered how to configure the blinking of both the blue and red LEDs and the code should be pretty self explanatory about how to use this functionality. But this is not currently used beside setting a sane default
 
-## Installation
+## Install
 
-- Clone the repo, compile and install:  
-    `git clone git@github.com:giuseppecuccu/asus-xonar-u1-utils.git ~/xonar/`  
-    `cd ~/xonar/`  
-    `make`  
-    `sudo make install`
-- Start the daemon:  
-    `sudo xonard /dev/hidraw0`  
+Build it yourself (recommended), then run it once by hand:
+
+    gcc -Wall -o xonard xonard.c
+    sudo ./xonard /dev/hidraw0
+
+You can also download a release file instead of building.
+
+For the systemd service and udev rule that start xonard whenever you plug the device
+in, for the tray icon in the screenshot above, and for why `sudo make install` should
+be left alone: read [INSTALL.md](./INSTALL.md).
 
 ## Custom keybinding
 
 Compiling with `make custom` will make the xonar use custom keybinding, returning keystrokes not available on a standard US keyboard. Such keystrokes can be customized for advanced control.
-- Follow installation instructions, substituting `make custom` for your `make` call
+- Build with `make custom` instead of plain `make`, then run the binary as above
 - Bind the keys
 
 In Ubuntu you can add shortcuts from `System Settings -> Keyboard -> Shortcuts`, click on the `+` button on the bottom.  
@@ -44,9 +49,9 @@ Here are some example bindings:
 ## Notes
 - The device number can differ, check with `ls /dev/hidraw*`.
 - The card number can differ, open `alsamixer` and press `F6` to find out.
-- To once shortcuts are set at OS level, you can switch between setups with the following:
-    - `make; sudo make install; sudo xonard /dev/hidraw0`
-    - `make custom; sudo make install; sudo xonard /dev/hidraw0`
+- To switch between the two setups, rebuild and run again:
+    - `make && sudo ./xonard /dev/hidraw0`
+    - `make custom && sudo ./xonard /dev/hidraw0`
 
 ## Dirty sound fix
 
@@ -66,6 +71,10 @@ The Asus Xonar U1 is a great piece of hardware, which plays much better than you
 Also, spend some time playing around with `alsamixer`. If your headphones can sustain higher volume, unmute the `Loudness` control: it activates the internal amplifier, use it with caution, it delivers high volume without quality loss.
 You can bind a shortcut (like pressing the volume knob) to this command to toggle the amplifier on and off: `amixer -c 1 set Loudness toggle`.
 
+## Roadmap
+
+The tray icon is planned in Rust instead of Python 3, and packaging as an AppImage:
+see [WORKPLAN.md](./WORKPLAN.md).
 
 ## Disclaimer
 
