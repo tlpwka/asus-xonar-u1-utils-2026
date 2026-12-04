@@ -1,5 +1,7 @@
+
 Xonar U1 tray icon
 ==================
+# Installation instruction
 
 Files
   xonard-tray.py      the panel icon (Python + GTK)
