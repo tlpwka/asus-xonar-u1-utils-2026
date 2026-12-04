@@ -2,6 +2,11 @@
 
 Ordered by what hurts most. Nothing here is started work.
 
+- [ ] 1. Tray icon in Rust instead of Python 3 (no python3-gi / GTK3 / XApp)
+- [ ] 2. Package the tray icon as an AppImage (privileged half stays on the host)
+- [ ] 3a. Decide `xonarctl`: fix the socket permissions or delete it
+- [ ] 3b. Drop the old `make install` path (`RUN+=` rule, `/etc/pm/sleep.d`)
+
 ## 1. Tray icon in Rust instead of Python 3
 
 `xonard-tray.py` needs `python3-gi`, `gir1.2-gtk-3.0` and `gir1.2-xapp-1.0`. On a
