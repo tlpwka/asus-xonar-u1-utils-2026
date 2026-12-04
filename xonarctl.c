@@ -382,4 +382,16 @@ int main(int argc, char *argv[])
     return 0;
 }
 
+#else
+
+/* With ENABLE_CTL 0 the whole control path above compiles away, which used to
+ * leave this translation unit without a main() for the linker to find. Keep one
+ * that explains why the tool cannot do anything. */
+int main(int argc, char *argv[])
+{
+    fprintf(stderr, "xonarctl is disabled: ENABLE_CTL is 0 in xonar.h, so xonard"
+                    " opens no control socket (see INSTALL.md).\n");
+    return 1;
+}
+
 #endif
