@@ -1,11 +1,20 @@
 # Work plan
 
-Ordered by what hurts most. Nothing here is started work.
+Ordered by what hurts most. Nothing here is started work. Every item below has an issue
+that holds the detail; this list only orders them and records what is done.
 
-- [ ] 1. Tray icon in Rust instead of Python 3 (no python3-gi / GTK3 / XApp)
-- [ ] 2. Package the tray icon as an AppImage (privileged half stays on the host)
-- [ ] 3a. Decide `xonarctl`: fix the socket permissions or delete it
-- [ ] 3b. Drop the old `make install` path (`RUN+=` rule, `/etc/pm/sleep.d`)
+- [ ] 1. Tray icon in Rust instead of Python 3 (no python3-gi / GTK3 / XApp) - section 1
+- [ ] 2. Package the tray icon as an AppImage (privileged half stays on the host) - section 2
+- [ ] 3a. Decide `xonarctl`: keep it disabled, then harden the socket or delete it - issue #8
+- [ ] 3b. Drop the old `make install` path (`RUN+=` rule, `/etc/pm/sleep.d`) - issue #6
+- [ ] 4. Clean exit path: signal handler, `UI_DEV_DESTROY`, close the fds - issue #5
+- [ ] 5. Accept custom keymap from a config file, fall back to media keys - issue #7
+
+Items 4 and 5 are lines 1 and 3 of `TODO`. Line 2 ("Make it compliant with udev-systemd")
+is the same remaining work as 3b, so it is tracked by issue #6 alone: the runtime setup is
+already systemd-compliant through `xonard-helper.sh` (`TAG+="systemd"`, a `Type=forking`
+template unit, `modules-load.d` for uinput, a `system-sleep` hook), and only the Makefile's
+old rule and pm-utils script are left.
 
 ## 1. Tray icon in Rust instead of Python 3
 
@@ -47,27 +56,6 @@ an AppImage cannot carry. Split the two halves before packaging:
 
 ## 3. Deferred
 
-- `xonarctl` is dead while `ENABLE_CTL` is 0 (see INSTALL.md). Either fix the socket
-  permissions (`/run/xonard.sock` was mode 0666 and accepted an arbitrary command
-  byte) or delete it.
-- The old `make install` path (`RUN+=` udev rule, `/etc/pm/sleep.d`) is still in the
-  Makefile. Remove it once nobody needs pm-utils.
-
-## Status of TODO (checked against the sources, not run on hardware)
-
-1. *Create some cleaning function (exit)* - **not done**. `main()` ends in a bare
-   `while(1)` with no exit path: no signal handler (`signal.h` is included and
-   unused), no `UI_DEV_DESTROY`, no `close()`, and `destroyIPC()` is defined but
-   never called. Killing the daemon leaves the uinput device alive until it is
-   reaped.
-2. *Make it compliant with udev-systemd* - **done for the runtime setup, not for the
-   Makefile**. `xonard-helper.sh` installs a rule using `TAG+="systemd"` and
-   `ENV{SYSTEMD_WANTS}+="xonard@%k.service"`, a template unit (`Type=forking`, which
-   matches xonard's own daemonizing), `modules-load.d` for uinput, and a
-   `systemd/system-sleep` hook that restarts the service after suspend. The Makefile
-   still installs the old `RUN+=` rule and the pm-utils script under
-   `/etc/pm/sleep.d/`.
-3. *Accept custom keymap from config file* - **not done**. Keycodes are compile-time
-   only: `CUSTOM_KEYBIND` in `xonar.h` swaps the media keys for
-   `KEY_KATAKANA`/`KEY_HIRAGANA`/`KEY_KATAKANAHIRAGANA`. No source file opens or
-   parses a config, so there is nothing to fall back from.
+Both lines of this section are now issues rather than notes kept here: `xonarctl` is
+issue #8 (it stays dead while `ENABLE_CTL` is 0; issue #3's build failure was fixed by
+keeping a stub `main()`), and the old `make install` path is issue #6.
