@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Xonar U1 tray
+Comment=Tray icon and knob support for the Asus Xonar U1
+Exec=xonar-tray
+Icon=xonar-tray
+Categories=AudioVideo;Audio;Utility;
+Terminal=false

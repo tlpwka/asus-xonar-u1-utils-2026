@@ -1,0 +1,17 @@
+[package]
+name = "xonar-tray"
+version = "0.1.0"
+edition = "2021"
+description = "Tray icon, knob daemon and installer for the Asus Xonar U1"
+license = "GPL-3.0-or-later"
+
+[dependencies]
+libc = "0.2"
+ksni = "0.2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
